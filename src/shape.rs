@@ -1244,11 +1244,8 @@ struct SpanWordGlyphPos {
 }
 
 impl SpanWordGlyphPos {
-    const ZERO: Self = Self {
-        span: 0,
-        word: 0,
-        glyph: 0,
-    };
+    // PATCH(abdu-egui-ui): P4 — the ZERO sentinel was removed; a fresh line now
+    // uses an unaliasable usize::MAX sentinel in layout_spans (see there).
     fn word_glyph_pos(&self) -> WordGlyphPos {
         WordGlyphPos {
             word: self.word,
@@ -1779,16 +1776,25 @@ impl ShapeLine {
 
         let mut total_w: f32 = 0.0;
 
-        let start = if let Some(s) = start_opt {
-            s
-        } else {
-            SpanWordGlyphPos::ZERO
-        };
+        // PATCH(abdu-egui-ui): P4 — a fresh line (no resume point) must not alias
+        // span 0 / word 0. The old ZERO sentinel made every `== start.span` /
+        // `== start.word` "resumed span" arm fire on the FIRST span of a fresh
+        // line; for an incongruent first span (an LTR run opening an RTL-base
+        // paragraph) the tail commit then emitted the empty range (ZERO, ZERO)
+        // and the whole run vanished — "250 المبلغ" under Wrap::None lost its
+        // digits on stock 0.19. usize::MAX matches no real span/word, so all
+        // resume arms are dead on a fresh line; traversal still starts at 0.
+        let traverse_from = start_opt.map_or(0, |s| s.span);
+        let start = start_opt.unwrap_or(SpanWordGlyphPos {
+            span: usize::MAX,
+            word: usize::MAX,
+            glyph: 0,
+        });
 
         let span_indices: Vec<usize> = if matches!(direction, LayoutDirection::Forward) {
-            (start.span..spans.len()).collect()
+            (traverse_from..spans.len()).collect()
         } else {
-            (start.span..spans.len()).rev().collect()
+            (traverse_from..spans.len()).rev().collect()
         };
 
         'outer: for span_index in span_indices {
