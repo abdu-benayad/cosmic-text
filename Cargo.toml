@@ -1,12 +1,12 @@
 [package]
-name = "cosmic-text"
-description = "Pure Rust multi-line text handling"
+name = "cosmic-text-rtl"
+description = "Fork of cosmic-text 0.19 carrying RTL correctness patches (forced base direction, affinity-aware caret, hit-test edge, leading-run fix); retires when they land upstream"
 version = "0.19.0"
-authors = ["Jeremy Soller <jeremy@system76.com>"]
+authors = ["Jeremy Soller <jeremy@system76.com>", "abdulbari Ben ayad <abdu.benayad@gmail.com>"]
 edition = "2021"
 license = "MIT OR Apache-2.0"
-documentation = "https://docs.rs/cosmic-text/latest/cosmic_text/"
-repository = "https://github.com/pop-os/cosmic-text"
+documentation = "https://docs.rs/cosmic-text-rtl/latest/cosmic_text_rtl/"
+repository = "https://github.com/abdu-benayad/cosmic-text"
 rust-version = "1.89"
 
 [dependencies]

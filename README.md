@@ -1,9 +1,27 @@
-# COSMIC Text
+# COSMIC Text (RTL fork)
 
-[![crates.io](https://img.shields.io/crates/v/cosmic-text.svg)](https://crates.io/crates/cosmic-text)
-[![docs.rs](https://docs.rs/cosmic-text/badge.svg)](https://docs.rs/cosmic-text)
-![license](https://img.shields.io/crates/l/cosmic-text.svg)
-[![Rust workflow](https://github.com/pop-os/cosmic-text/workflows/Rust/badge.svg?event=push)](https://github.com/pop-os/cosmic-text/actions)
+> **This is `cosmic-text-rtl`** — a fork of
+> [pop-os/cosmic-text](https://github.com/pop-os/cosmic-text) 0.19.0 carrying four
+> RTL correctness patches, published so downstream crates can depend on them from
+> the registry until they land upstream:
+>
+> 1. **Base `Direction` override for shaping** — backport of upstream main's
+>    unreleased `Buffer::set_direction` API, so a field's bidi base can be forced
+>    rather than content-detected.
+> 2. **Affinity-aware caret** — `cursor_glyph` honors `Affinity::Before` at run
+>    boundaries instead of always painting the After side.
+> 3. **`hit()` before-line edge** — correct hit-test detection for aligned lines.
+> 4. **Leading opposite-direction run fix** — stock 0.19 drops a leading
+>    incongruent run under `Wrap::None` (e.g. an RTL line losing its leading LTR
+>    digits).
+>
+> Each patch is a separate commit on the `rtl-patches-0.19` branch. The fork
+> retires when the patches merge upstream — prefer `cosmic-text` proper once they
+> have. License, authorship, and everything below are the upstream project's.
+
+[![crates.io](https://img.shields.io/crates/v/cosmic-text-rtl.svg)](https://crates.io/crates/cosmic-text-rtl)
+[![docs.rs](https://docs.rs/cosmic-text-rtl/badge.svg)](https://docs.rs/cosmic-text-rtl)
+![license](https://img.shields.io/crates/l/cosmic-text-rtl.svg)
 
 Pure Rust multi-line text handling.
 
